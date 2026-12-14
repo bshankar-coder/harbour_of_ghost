@@ -58,12 +58,29 @@ namespace Harbour {
             yield return new WaitForSeconds(1);
             SmokeCheck(mode==Mode.Title && player && enforcer && gate,"Title and world initialize");
             SmokeCheck(interests.Count==9,"All nine interactions are present");
+            foreach(string name in new[]{"Asphalt","Concrete","Steel"}) {
+                var material=HarbourArt.Surface(name);
+                SmokeCheck(material && material.shader.isSupported && material.mainTexture && material.GetTexture("_BumpMap"),"PBR surface is loaded and supported: "+name);
+            }
+            foreach(string name in new[]{"Crate","Drum","Barrier"}) {
+                var prefab=Resources.Load<GameObject>("HarbourArt/"+name);
+                var renderer=prefab?prefab.GetComponentInChildren<MeshRenderer>():null;
+                var mesh=prefab?prefab.GetComponentInChildren<MeshFilter>():null;
+                SmokeCheck(renderer && mesh && mesh.sharedMesh && mesh.sharedMesh.vertexCount>24 && renderer.sharedMaterial.mainTexture,
+                    "Authored textured FBX available: "+name);
+            }
+            var reflections=FindAnyObjectByType<ReflectionProbe>();
+            SmokeCheck(reflections && reflections.texture,"Local reflection capture is available");
             yield return Shot("01-title");
             Begin();
             float oldZ=player.transform.position.z;
             for(int i=0;i<45;i++) { player.body.Move(Vector3.forward*.06f); yield return null; }
             SmokeCheck(player.transform.position.z>oldZ+2,"CharacterController moves on harbour ground");
             yield return Shot("02-harbour");
+            player.Teleport(new Vector3(8,.1f,-8)); player.yaw=40;
+            yield return Shot("07-cargo-art");
+            player.Teleport(new Vector3(-10,.1f,12)); player.yaw=0;
+            yield return Shot("08-drum-art");
 
             player.Teleport(new Vector3(0,.1f,8));
             for(int i=0;i<45;i++) { player.body.Move(Vector3.forward*.06f); yield return null; }

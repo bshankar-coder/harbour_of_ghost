@@ -27,6 +27,15 @@ Runtime checks are activated only by the `--smoke-test <absolute-output-folder>`
 
 The test uses an isolated save file in its output folder and does not overwrite the player's normal local save. Hidden and batch runs passed logic checks but produced black screenshots; only the normal visible run was used to verify display output.
 
+## Latest change: environment art benchmark
+
+- Added three locally included CC0 Poly Haven FBX assets (cargo chest, drum and road barrier) and three 1K PBR surface sets (asphalt, concrete and corrugated iron). Downloaded 27 files with source MD5 verification; exact URLs and hashes are in `Assets/Art/Harbour/sources.json`, with credits and licensing beside it.
+- Added a repeatable editor pipeline that imports normal/data textures correctly, converts roughness to Standard smoothness, normalizes model bounds and generates prefabs/materials. The barrier uses only its LOD2 mesh, avoiding six overlapping source detail variants. Cargo uses stacked chests and collision proxies; original interaction IDs and save fields remain.
+- Added world-space PBR mapping with variable wetness, a single 128-pixel local reflection capture, warehouse roof/uprights/gutters, container doors, quay moorings, checkpoint barriers and distant crane silhouettes. Explicitly enabled realtime reflections because the existing game quality preset disabled them.
+- Built the Windows executable and passed nine in-editor story/save checks. Evidence: `Logs/art-build.log`, `Logs/story-validation.txt`.
+- The visible player passed **58 runtime checks with zero logged runtime errors** on the RTX 4070 Ti SUPER. The seven new checks verify three supported textured surface materials, three textured FBX models and an available reflection capture. Existing checks still cover all interactions, physical movement/gate collision, camera obstruction, both access routes, combat/defeat recovery, save/load and all endings. Evidence: `Logs/ArtDisplay/result.txt`, `Logs/art-player.log`.
+- Inspected actual 1440 × 900 screenshots of the cargo area, harbour overview, title and warehouse interior. Evidence: `Logs/ArtDisplay/*.png`. This is a first environment pass; characters, the vehicle and most architecture still need authored art. Lower-end GPU performance and a complete manual playthrough remain unverified.
+
 ## Remaining manual checks
 
 - Full mission navigation with keyboard and mouse, including comfortable camera sensitivity, readable clue locations, and intuitive NPC discovery.
@@ -34,4 +43,4 @@ The test uses an isolated save file in its output folder and does not overwrite 
 - Arbitrary-resolution resizing, alternate aspect ratios, and performance on less capable PCs.
 - Longer sessions, varied save/load points, and accessibility improvements.
 
-The realistic art target still requires authored character models, animation, textures, and a dedicated art pass. This deliverable is a playable procedural blockout.
+The final realistic art target still requires authored characters and animation, vehicle art, richer architecture and a dedicated regional art review. The current deliverable is a playable mission with a first imported environment art benchmark.

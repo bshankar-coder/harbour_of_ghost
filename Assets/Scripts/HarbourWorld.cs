@@ -11,9 +11,10 @@ namespace Harbour {
         public static void Build(HarbourGame g) {
             game=g; root=new GameObject("Daya Harbour / Midnight").transform;
             Random.InitState(83);
-            asphalt=Surface("Wet asphalt",new Color(.095f,.12f,.14f),.45f,true);
-            concrete=Surface("Salt-worn concrete",new Color(.28f,.31f,.3f),.15f,true);
-            metal=Surface("Corrugated steel",new Color(.14f,.2f,.21f),.48f,true);
+            asphalt=HarbourArt.Surface("Asphalt");
+            concrete=HarbourArt.Surface("Concrete");
+            metal=HarbourArt.Surface("Steel");
+            if(!asphalt || !concrete || !metal) throw new System.InvalidOperationException("Missing harbour surface materials. Rebuild environment art first.");
             rust=Surface("Oxide",new Color(.28f,.12f,.065f),.25f,true);
             teal=Surface("Harbour teal",new Color(.055f,.22f,.22f),.45f);
             timber=Surface("Shipping timber",new Color(.27f,.2f,.12f),.1f,true);
@@ -79,8 +80,7 @@ namespace Harbour {
             }
             Crate(new Vector3(-6,.65f,25)); Crate(new Vector3(-5,.65f,27)); Crate(new Vector3(5,.65f,20));
             for(int i=0;i<4;i++) {
-                var barrel=Primitive(PrimitiveType.Cylinder,"Oil drum",new Vector3(-10,.6f,16+i*1.5f),new Vector3(.8f,.6f,.8f),rust);
-                Box("Drum band",barrel.transform.position+Vector3.up*.3f,new Vector3(.83f,.04f,.83f),metal);
+                HarbourArt.Prop("Drum",root,new Vector3(-10,0,16+i*1.5f),new Vector3(.8f,1.2f,.8f),i*71);
             }
             // Lamps, cables, pipes, bollards, and puddles provide scale without outside assets.
             for(int z=-23;z<30;z+=6) {
@@ -129,6 +129,7 @@ namespace Harbour {
             Box("Archive screen",new Vector3(0,1.7f,29),new Vector3(1.1f,.65f,.12f),blue);
             InterestAt("archive","Access witness archive",new Vector3(0,2.1f,28.6f),2.8f);
             Sign("WITNESS ARCHIVE\nENCRYPTED / LOCAL ACCESS",new Vector3(-1.8f,2.4f,32.7f),.13f,new Color(.2f,.7f,.73f));
+            HarbourArt.Dress(root,metal,black,amber);
             Ambient();
         }
         static Material paint;
@@ -168,10 +169,15 @@ namespace Harbour {
                 Box("Container rib",p+new Vector3(1.53f,1.4f,z),new Vector3(.07f,2.7f,.07f),mat);
             }
             Sign("DAYA FREIGHT",p+new Vector3(-1.25f,2,-length/2-.03f),.13f,new Color(.65f,.68f,.6f));
+            foreach(float x in new[]{-.76f,.76f}) {
+                Box("Container door",p+new Vector3(x,1.4f,-length/2-.05f),new Vector3(1.42f,2.55f,.08f),metal);
+                Box("Door locking bar",p+new Vector3(x,1.4f,-length/2-.12f),new Vector3(.045f,2.48f,.045f),black);
+                Box("Door handle",p+new Vector3(x+.12f,1.1f,-length/2-.15f),new Vector3(.28f,.055f,.07f),metal);
+            }
         }
         static void Crate(Vector3 p) {
-            Box("Cargo crate",p,new Vector3(1.3f,1.3f,1.3f),timber);
-            foreach(float x in new[]{-.5f,.5f}) Box("Steel cargo strap",p+new Vector3(x,0,0),new Vector3(.06f,1.34f,1.34f),metal);
+            HarbourArt.Prop("Crate",root,p-Vector3.up*.65f,new Vector3(1.3f,.65f,.9f));
+            HarbourArt.Prop("Crate",root,p,new Vector3(1.3f,.65f,.9f));
         }
         static void Vehicle(Vector3 p) {
             Box("Unmarked vehicle",p+Vector3.up*.7f,new Vector3(2,.65f,4.5f),black);

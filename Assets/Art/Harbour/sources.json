@@ -1,0 +1,164 @@
+[
+  {
+    "path": "Assets/Art/Harbour/Barrel_01/Barrel_01.fbx",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/Barrel_01/Barrel_01_1k.fbx",
+    "md5": "c493537e374d417e976f7509fded43da",
+    "bytes": 97052
+  },
+  {
+    "path": "Assets/Art/Harbour/Barrel_01/albedo.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_grey_diff_1k.jpg",
+    "md5": "fd163c7036231470b99ae62271150f67",
+    "bytes": 150976
+  },
+  {
+    "path": "Assets/Art/Harbour/Barrel_01/normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_grey_nor_gl_1k.jpg",
+    "md5": "64f60f853a9074570b171c223ffb41a8",
+    "bytes": 221191
+  },
+  {
+    "path": "Assets/Art/Harbour/Barrel_01/roughness.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_grey_roughness_1k.jpg",
+    "md5": "2ca454d5f6e5c7cf91c2fd0dfa50afe5",
+    "bytes": 237496
+  },
+  {
+    "path": "Assets/Art/Harbour/Barrel_01/metal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Barrel_01/Barrel_01_oxide_grey_metallic_1k.jpg",
+    "md5": "dc2e4e00b1b37ff71bbf6d465460304e",
+    "bytes": 212582
+  },
+  {
+    "path": "Assets/Art/Harbour/wooden_crate_02/wooden_crate_02.fbx",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/wooden_crate_02/wooden_crate_02_1k.fbx",
+    "md5": "38414a81fb8f39fd76508dccea48d2af",
+    "bytes": 176524
+  },
+  {
+    "path": "Assets/Art/Harbour/wooden_crate_02/albedo.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_diff_1k.jpg",
+    "md5": "45bca8f49da9d541e06bc926ab001c81",
+    "bytes": 716110
+  },
+  {
+    "path": "Assets/Art/Harbour/wooden_crate_02/normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_nor_gl_1k.jpg",
+    "md5": "314226b31765168cd8070898f8a7e18e",
+    "bytes": 546319
+  },
+  {
+    "path": "Assets/Art/Harbour/wooden_crate_02/roughness.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_rough_1k.jpg",
+    "md5": "8c3bb64d5d4d5539eebb7461904ca2e1",
+    "bytes": 651027
+  },
+  {
+    "path": "Assets/Art/Harbour/wooden_crate_02/ao.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_crate_02/wooden_crate_02_ao_1k.jpg",
+    "md5": "ebbf4009e97ffb4d2b3e6e8aaa0938ad",
+    "bytes": 282932
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_road_barrier/concrete_road_barrier.fbx",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/fbx/1k/concrete_road_barrier/concrete_road_barrier_1k.fbx",
+    "md5": "224210dc96ab0c8953cd5290b66f9cc1",
+    "bytes": 2887676
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_road_barrier/albedo.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier/concrete_road_barrier_diff_1k.jpg",
+    "md5": "0fc11541996e1ddbdb1875dff35bc1c9",
+    "bytes": 792641
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_road_barrier/normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier/concrete_road_barrier_nor_gl_1k.jpg",
+    "md5": "5cc77a0a52de7f3e6c7405b5bfedfc6f",
+    "bytes": 961760
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_road_barrier/roughness.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier/concrete_road_barrier_rough_1k.jpg",
+    "md5": "79b6540aef1c304fac32870da21c2763",
+    "bytes": 498023
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_road_barrier/ao.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/concrete_road_barrier/concrete_road_barrier_ao_1k.jpg",
+    "md5": "5645d840fb59ba6b95d39643e85495d8",
+    "bytes": 594045
+  },
+  {
+    "path": "Assets/Art/Harbour/asphalt_02/albedo.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_diff_1k.jpg",
+    "md5": "fa19772d4817754c3efab708c651f5a8",
+    "bytes": 731707
+  },
+  {
+    "path": "Assets/Art/Harbour/asphalt_02/normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_nor_gl_1k.jpg",
+    "md5": "338da8de636ea36133170578cac82e8e",
+    "bytes": 1240122
+  },
+  {
+    "path": "Assets/Art/Harbour/asphalt_02/roughness.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_rough_1k.jpg",
+    "md5": "ec80a2929797c1b3ffc121c4f665585a",
+    "bytes": 544032
+  },
+  {
+    "path": "Assets/Art/Harbour/asphalt_02/ao.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/asphalt_02/asphalt_02_ao_1k.jpg",
+    "md5": "db52e3eb4895bbf347246fe8d2d0ebe7",
+    "bytes": 533336
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_wall_004/albedo.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_diff_1k.jpg",
+    "md5": "49abd471d18a8526908d8ac9176278d8",
+    "bytes": 531968
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_wall_004/normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_nor_gl_1k.jpg",
+    "md5": "aabe52218b302ea0a12990da25ed60ed",
+    "bytes": 993350
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_wall_004/roughness.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_rough_1k.jpg",
+    "md5": "261d0c0023bfb1a930ff3c0f0df4a941",
+    "bytes": 233170
+  },
+  {
+    "path": "Assets/Art/Harbour/concrete_wall_004/ao.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_004/concrete_wall_004_ao_1k.jpg",
+    "md5": "9496ad695beefc31cd1647d16243d073",
+    "bytes": 903053
+  },
+  {
+    "path": "Assets/Art/Harbour/rusty_corrugated_iron/albedo.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_diff_1k.jpg",
+    "md5": "6e30158f4ff9f8492cfc800803b484dd",
+    "bytes": 619706
+  },
+  {
+    "path": "Assets/Art/Harbour/rusty_corrugated_iron/normal.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_nor_gl_1k.jpg",
+    "md5": "b4effdfcd2ec71faa91bb6c92f531f48",
+    "bytes": 631058
+  },
+  {
+    "path": "Assets/Art/Harbour/rusty_corrugated_iron/roughness.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_rough_1k.jpg",
+    "md5": "dda9d483f1326a56a1b70671b1a1f53b",
+    "bytes": 322973
+  },
+  {
+    "path": "Assets/Art/Harbour/rusty_corrugated_iron/ao.jpg",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_corrugated_iron/rusty_corrugated_iron_ao_1k.jpg",
+    "md5": "b4698d9bfd6383acbb12faaff21109f5",
+    "bytes": 375086
+  }
+]

@@ -59,7 +59,7 @@ namespace Harbour {
             if(Button(new Rect(70,674,480,58),"Continue saved case",SaveExists)) Load();
             if(Button(new Rect(70,748,230,48),"Quit")) Application.Quit();
             Label(new Rect(70,825,530,40),"Third person  /  Exploration  /  Three endings",smallStyle);
-            Label(new Rect(975,825,400,45),"HEADPHONES RECOMMENDED\nBlockout art · English dialogue",smallStyle);
+            Label(new Rect(975,825,400,45),"HEADPHONES RECOMMENDED\nEnvironment art preview · English dialogue",smallStyle);
         }
         void DrawHud() {
             Fill(new Rect(30,25,650,70),new Color(.015f,.035f,.045f,.88f));

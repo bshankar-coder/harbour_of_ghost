@@ -9,6 +9,7 @@ using UnityEngine;
 public static class PrototypeBuild {
     [MenuItem("Harbour/Build Windows prototype")]
     public static void Build() {
+        HarbourArtBuild.Build();
         ValidateStory();
         Directory.CreateDirectory("Assets/Scenes");
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
@@ -27,7 +28,7 @@ public static class PrototypeBuild {
         // Runtime-created materials need Standard retained in the Windows player.
         var graphics=new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset")[0]);
         var shaders=graphics.FindProperty("m_AlwaysIncludedShaders");
-        foreach(string shaderName in new[]{"Standard","Harbour/WorldText"}) {
+        foreach(string shaderName in new[]{"Standard","Harbour/WorldText","Harbour/WorldSurface","Skybox/Procedural"}) {
             var shader=Shader.Find(shaderName); bool found=false;
             if(!shader) throw new Exception("Required shader not found: "+shaderName);
             for(int i=0;i<shaders.arraySize;i++) if(shaders.GetArrayElementAtIndex(i).objectReferenceValue==shader) found=true;

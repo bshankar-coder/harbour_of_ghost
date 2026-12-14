@@ -4,7 +4,7 @@
 
 Explore a rain-soaked harbour district on the Odisha coast, reconstruct a covert operation, and decide who deserves the truth. Every useful discovery can change a conversation, open a route, or alter someone's fate.
 
-A single-player, third-person investigative action RPG for Windows PC. The visual target is grounded realism: believable proportions, worn concrete, sodium streetlights, humid sea air, and restrained violence. The prototype is a procedural blockout, not the final realistic art standard.
+A single-player, third-person investigative action RPG for Windows PC. The visual target is grounded realism: believable proportions, worn concrete, sodium streetlights, humid sea air, and restrained violence. The prototype now has a first environment art benchmark; character art and much of the architecture remain blockouts.
 
 The mood takes inspiration from the concealed identities, criminal networks, and mounting tension of *Vikram* (the 2022 Tamil film). The setting, characters, plot, dialogue, and music are original.
 
@@ -77,7 +77,9 @@ Full-game progression would add investigation tools (directional microphone, evi
 
 Real human proportions and practical clothing. Environmental storytelling through warehouse labels, missing-person traces, vehicles, cables, stacked crates, shutters, and wet surfaces. Blue-green moonlight against amber lamps; evidence markers remain readable without coating every object in outlines.
 
-The prototype uses original procedural geometry, generated surface textures, simple character movement, and procedural ambient sound. It has no licensed film content, external asset dependencies, voice acting, or photorealistic human models. Odia localization and Odisha-specific cultural detail should receive a dedicated review before a public release; current dialogue is English.
+The environment-first art pass uses locally included CC0 Poly Haven models for stacked cargo chests, steel drums and concrete barriers, with 1K albedo/normal/roughness/occlusion textures. Asphalt, concrete and corrugated steel use world-space PBR mapping and varied wetness. A single 128-pixel local reflection capture, soft directional shadows, warehouse structure/doors and distant crane silhouettes establish an initial night-harbour benchmark. Models retain simple collision proxies to protect navigation and clue access. Imported source files, generated Unity prefabs/materials and source credits are included in the project.
+
+Characters, the unmarked car and much of the building geometry remain blockouts. Original procedural ambient sound and basic character motion remain. There is no licensed film content, voice acting, or photorealistic human model. Odia localization and Odisha-specific cultural detail should receive a dedicated review before a public release; current dialogue is English. This first pass establishes an asset pipeline and does not claim to reach the final realistic art target.
 
 ## Engine decision
 
