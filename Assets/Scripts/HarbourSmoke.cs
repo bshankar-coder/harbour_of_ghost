@@ -1,0 +1,140 @@
+using System;
+using System.Collections;
+using System.IO;
+using UnityEngine;
+
+namespace Harbour {
+    public partial class HarbourGame {
+        string smokeFolder;
+        int smokeChecks, smokeErrors;
+        bool smokeRunning;
+        string smokeSaveOverride;
+        IEnumerator Start() {
+            string[] args=Environment.GetCommandLineArgs();
+            int index=Array.IndexOf(args,"--smoke-test");
+            if(index<0) yield break;
+            smokeFolder=index+1<args.Length?args[index+1]:Path.Combine(Application.dataPath,"..","Smoke");
+            Directory.CreateDirectory(smokeFolder);
+            smokeSaveOverride=Path.Combine(smokeFolder,"test-save.json");
+            Application.runInBackground=true;
+            smokeRunning=true; Application.logMessageReceived+=SmokeLog;
+            IEnumerator run=RunSmoke();
+            while(true) {
+                bool more=false; Exception failure=null;
+                try { more=run.MoveNext(); } catch(Exception e) { failure=e; }
+                if(failure!=null) {
+                    File.WriteAllText(Path.Combine(smokeFolder,"result.txt"),"FAILED after "+smokeChecks+" checks\n"+failure);
+                    Debug.LogError("HARBOUR_SMOKE_FAILED "+failure); Application.Quit(1); yield break;
+                }
+                if(!more) break;
+                yield return run.Current;
+            }
+            Application.logMessageReceived-=SmokeLog; smokeRunning=false;
+            File.WriteAllText(Path.Combine(smokeFolder,"result.txt"),smokeChecks+" runtime checks passed. Errors: "+smokeErrors+"\nRenderer: "+SystemInfo.graphicsDeviceName+"\n");
+            Debug.Log("HARBOUR_SMOKE_OK "+smokeChecks); Application.Quit(0);
+        }
+        void SmokeLog(string message,string trace,LogType type) {
+            if(smokeRunning && (type==LogType.Error || type==LogType.Exception || type==LogType.Assert)) smokeErrors++;
+        }
+        void SmokeCheck(bool condition,string label) {
+            if(!condition) throw new Exception(label);
+            smokeChecks++; Debug.Log("SMOKE_PASS "+label);
+        }
+        void SmokeApproach(string id,Vector3 position) {
+            SetMode(Mode.Play); player.Teleport(position+Vector3.up*.1f); Physics.SyncTransforms(); FindNearest();
+            SmokeCheck(nearest && nearest.id==id,"Reachable interaction: "+id+" (nearest="+(nearest?nearest.id:"none")+")");
+            Interact(id);
+        }
+        void SmokeChoose(int index) {
+            SmokeCheck(mode==Mode.Dialogue && index<choices.Count && choices[index].enabled,"Dialogue choice "+index+" is available");
+            choices[index].action();
+        }
+        IEnumerator Shot(string name) {
+            yield return new WaitForSeconds(.25f);
+            ScreenCapture.CaptureScreenshot(Path.Combine(smokeFolder,name+".png"));
+            yield return new WaitForSeconds(.4f);
+        }
+        IEnumerator RunSmoke() {
+            yield return new WaitForSeconds(1);
+            SmokeCheck(mode==Mode.Title && player && enforcer && gate,"Title and world initialize");
+            SmokeCheck(interests.Count==9,"All nine interactions are present");
+            yield return Shot("01-title");
+            Begin();
+            float oldZ=player.transform.position.z;
+            for(int i=0;i<45;i++) { player.body.Move(Vector3.forward*.06f); yield return null; }
+            SmokeCheck(player.transform.position.z>oldZ+2,"CharacterController moves on harbour ground");
+            yield return Shot("02-harbour");
+
+            player.Teleport(new Vector3(0,.1f,8));
+            for(int i=0;i<45;i++) { player.body.Move(Vector3.forward*.06f); yield return null; }
+            SmokeCheck(player.transform.position.z<9.6f && player.transform.position.z>9,"Locked gate blocks physical movement");
+            player.Teleport(new Vector3(-11,.1f,1)); player.yaw=90;
+            yield return null; yield return null;
+            SmokeCheck(Vector3.Distance(player.view.transform.position,player.transform.position+Vector3.up*1.55f)<3,"Camera retracts before intersecting a building");
+            player.yaw=0;
+
+            SmokeApproach("meera",new Vector3(-8,0,-6.5f)); SmokeChoose(0);
+            SmokeCheck(state.promised && !state.meeraTrust,"Promise is remembered without granting premature trust");
+            SetMode(Mode.Play);
+            SmokeApproach("photo",new Vector3(-18,0,-9));
+            SmokeCheck(state.Has("photo"),"Photograph collected"); SetMode(Mode.Play);
+            SmokeApproach("ledger",new Vector3(10.8f,0,-3));
+            SmokeCheck(state.Has("ledger"),"Ledger collected"); SetMode(Mode.Play);
+            SmokeApproach("tape",new Vector3(-10,0,2.3f));
+            SmokeCheck(state.Has("tape"),"Recording collected"); SetMode(Mode.Play);
+            SmokeApproach("panel",new Vector3(9.3f,0,5.9f));
+            SmokeCheck(state.Has("panel"),"Bypass collected"); SetMode(Mode.Play);
+            SmokeApproach("meera",new Vector3(-8,0,-6.5f)); SmokeChoose(0);
+            SmokeCheck(state.meeraTrust && state.keycard,"Returning evidence earns trust and keycard"); SetMode(Mode.Play);
+            SmokeApproach("dev",new Vector3(3,0,-14)); SmokeChoose(1);
+            SmokeCheck(state.devChallenged,"Recording unlocks confrontation with handler"); SetMode(Mode.Play);
+            SmokeApproach("gate",new Vector3(0,0,7.4f));
+            SmokeCheck(state.gateOpen && !gate.activeSelf,"Gate opens and collision is removed");
+            SmokeApproach("sethu",new Vector3(0,0,14.6f)); SmokeChoose(0);
+            SmokeCheck(state.guardResolved && state.health==100,"Recording resolves enforcer without damage"); SetMode(Mode.Play);
+            player.Teleport(new Vector3(0,.1f,23)); player.yaw=0;
+            yield return Shot("03-warehouse");
+            SetMode(Mode.Journal); yield return Shot("04-journal"); SetMode(Mode.Play);
+            SmokeApproach("archive",new Vector3(0,0,26.4f));
+            SmokeCheck(choices[0].enabled && choices[1].enabled && choices[2].enabled,"All endings available after complete trusted path");
+            yield return Shot("05-final-choice");
+            SetMode(Mode.Play); Save();
+            SmokeCheck(File.Exists(SavePath),"Save file written to isolated test slot");
+            state=new CaseState(); Load();
+            SmokeCheck(state.CanPublish && state.CanDisappear && state.gateOpen && state.guardResolved && state.evidence.Count==4,"Save/load restores complete investigation");
+            Interact("archive"); SmokeChoose(0);
+            SmokeCheck(mode==Mode.Ending && endingTitle=="DAYBREAK","Daybreak ending resolves");
+            yield return Shot("06-daybreak");
+            SetMode(Mode.Play); Interact("archive"); SmokeChoose(1);
+            SmokeCheck(mode==Mode.Ending && endingTitle=="GHOST PROTOCOL","Ghost Protocol ending resolves");
+
+            Restart();
+            SmokeApproach("meera",new Vector3(-8,0,-6.5f)); SmokeChoose(1);
+            SmokeCheck(state.threatened && state.keycard && !state.CanPublish && !state.CanDisappear,"Coercion gives access but closes protected endings");
+            SetMode(Mode.Play);
+            SmokeApproach("gate",new Vector3(0,0,7.4f));
+            player.Teleport(new Vector3(0,.1f,15.2f)); player.visual.rotation=Quaternion.identity;
+            enforcer.transform.position=new Vector3(0,0,17); Physics.SyncTransforms();
+            for(int i=0;i<4;i++) Strike();
+            SmokeCheck(state.guardResolved && state.guardHealth==0,"Four valid strikes incapacitate enforcer");
+            SmokeApproach("archive",new Vector3(0,0,26.4f));
+            SmokeCheck(!choices[0].enabled && !choices[1].enabled && choices[2].enabled,"Only Official Story available on coercive path");
+            SmokeChoose(2);
+            SmokeCheck(mode==Mode.Ending && endingTitle=="THE OFFICIAL STORY","Official Story ending resolves");
+
+            Restart();
+            SmokeApproach("panel",new Vector3(9.3f,0,5.9f)); SetMode(Mode.Play);
+            SmokeApproach("gate",new Vector3(0,0,7.4f));
+            SmokeCheck(state.gateOpen && !state.keycard,"Service bypass grants independent warehouse access");
+            player.Teleport(new Vector3(0,.1f,15.3f));
+            enforcer.transform.position=new Vector3(0,0,17); Physics.SyncTransforms();
+            float before=state.health;
+            yield return new WaitForSeconds(1.2f);
+            SmokeCheck(state.health<before,"Enforcer windup deals damage when player stays in range");
+            Damage(100); SmokeCheck(mode==Mode.Defeat,"Zero health enters defeat state");
+            RetryEncounter();
+            SmokeCheck(mode==Mode.Play && state.health==100 && state.guardHealth==100 && player.transform.position.z==12,"Retry restores encounter at safe entrance");
+            SmokeCheck(smokeErrors==0,"No runtime errors logged");
+        }
+    }
+}

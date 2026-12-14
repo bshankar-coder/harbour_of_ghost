@@ -1,0 +1,49 @@
+# Harbour of Ghosts
+
+A third-person investigative RPG prototype for Windows. Explore an original Tamil coastal harbour, collect evidence, build or break trust, and reach one of three endings.
+
+Read [DESIGN.md](DESIGN.md) for the complete concept, scope, and engine decision.
+
+## Play
+
+Double-click **Play Harbour of Ghosts.cmd** in this folder, or run `Builds/Windows/HarbourOfGhosts.exe`. A Windows x64 development build is included. Keep the accompanying `HarbourOfGhosts_Data` folder and DLLs beside the executable. The title screen has Begin Investigation and Continue Saved Case options; press Escape in play for controls and save/load.
+
+| Control | Action |
+| --- | --- |
+| WASD / mouse | Move / orbit camera |
+| Left Shift | Sprint |
+| E | Inspect, speak, use |
+| J | Case journal and ending requirements |
+| F | Flashlight |
+| Left click | Close-range strike |
+| Number keys / mouse | Choose dialogue |
+| F5 / F9 | Save / load one local slot |
+| M | Mute |
+| Escape | Pause / close conversation or journal |
+| R after defeat | Retry encounter |
+
+## First mission
+
+Dev is by his car near the starting checkpoint; Meera is in the west courtyard. Explore the loading yard to the east and service alley to the west. Warehouse 03 is north. Evidence appears as small amber markers on objects. Inspect with E, and use the journal for reminders. The security enforcer can be persuaded if you find the right recording. You can back out of the archive decision to investigate more.
+
+## Edit / build
+
+Open this folder in Unity **6000.4.4f1**. Open `Assets/Scenes/Harbour.unity` and press Play. Use **Harbour → Build Windows prototype** to regenerate the bootstrap scene, run story/save checks, and build Windows x64. The world is created at runtime from the scripts; edit the layout in `HarbourWorld.cs`.
+
+Command line, from PowerShell in this directory:
+
+```powershell
+& 'C:\Program Files\Unity\Hub\Editor\6000.4.4f1\Editor\Unity.exe' -batchmode -nographics -quit -projectPath $PWD.Path -executeMethod PrototypeBuild.Build -logFile "$PWD\Logs\build.log"
+```
+
+The build requires an activated Unity editor and the Windows build module. The project uses only Unity's built-in modules: no downloaded art or third-party packages. Assets are procedural and original. Generated Unity caches and Windows builds are excluded by `.gitignore`.
+
+The single save is `harbour-case.json` in Unity's persistent data directory (normally `%USERPROFILE%\AppData\LocalLow\Karai Studio\Harbour of Ghosts`). Restarting does not overwrite it until you save. There is no autosave.
+
+## Status and limitations
+
+This is a gameplay blockout with atmospheric lighting and procedural surfaces, not final realistic art. Characters use primitive geometry and simple limb motion. One close-range enforcer encounter stands in for a future polished boss; no shooting or stealth system is included. Conversations and journal screens pause character/enemy actions. English text, one mission, one save slot, keyboard/mouse input. No gamepad support or voice acting yet.
+
+The Windows build succeeded. The final visible runtime run passed 51 checks with zero logged runtime errors; these include clue reachability, all three endings, gate collision, camera clearance, save/load, combat, and defeat recovery. Automated progression uses controlled positions and calls the game's actual interaction/dialogue functions. This does not replace a complete manual playthrough or validate combat feel. See `VALIDATION.md` for evidence and remaining manual checks.
+
+Screenshots from the running build are in `Logs/Display`. To repeat the runtime checks, launch the executable normally with `--smoke-test` followed by an absolute output directory. The test opens a game window, writes screenshots and an isolated test save there, then exits. Hidden or batch runs may produce black screenshots; use a visible window for display validation.
