@@ -2,7 +2,7 @@
 
 ## The promise
 
-Explore a rain-soaked Tamil harbour district, reconstruct a covert operation, and decide who deserves the truth. Every useful discovery can change a conversation, open a route, or alter someone's fate.
+Explore a rain-soaked harbour district on the Odisha coast, reconstruct a covert operation, and decide who deserves the truth. Every useful discovery can change a conversation, open a route, or alter someone's fate.
 
 A single-player, third-person investigative action RPG for Windows PC. The visual target is grounded realism: believable proportions, worn concrete, sodium streetlights, humid sea air, and restrained violence. The prototype is a procedural blockout, not the final realistic art standard.
 
@@ -10,9 +10,11 @@ The mood takes inspiration from the concealed identities, criminal networks, and
 
 ## Your role
 
-You play **Kavin**, a suspended investigator returning to the fictional port of **Karai** after a message from your missing brother. A shipment burned. Six people vanished. Your handler calls it a smuggling dispute. A local source says the missing people were witnesses, not smugglers.
+You play **Arjun**, a suspended investigator returning to **Daya Harbour**, a fictional port on the Odisha coast, after a message from your missing brother. A shipment burned. Six people vanished. Your handler calls it a smuggling dispute. A local source says the missing people were witnesses, not smugglers.
 
 Tonight, a warehouse server will be wiped. You must find its archive and choose what survives.
+
+The current setting is Odisha. The film reference is a reference for thriller pacing and concealed identities. Daya Harbour and its criminal network are fictional. The prototype retains its industrial dock layout; an Odisha art pass should develop the surrounding fishing settlement, local everyday details, and reviewed Odia signage. Current dialogue and readable signs remain English; regional art and localization are future work.
 
 ## Priorities
 
@@ -36,7 +38,7 @@ No grind and no mandatory random encounters. Progress comes from knowledge, acce
 
 **Dev, your former handler.** He helped you once. He now insists the archive belongs in official custody. You can accept his authority, challenge him with evidence, or quietly make your own plan.
 
-**Sethu, warehouse enforcer.** He believes you are here to erase the witnesses. Discovering the transfer record lets you expose his employer's lie and avoid fighting him.
+**Raghav, warehouse enforcer.** He believes you are here to erase the witnesses. Discovering the transfer record lets you expose his employer's lie and avoid fighting him.
 
 **The vanished witnesses.** Their absence is felt through objects: a family photograph, a recorded transfer, and a note left where someone expected to return.
 
@@ -48,7 +50,7 @@ Start at the southern checkpoint. Dev waits by his car. Meera is in the west cou
 2. Find the shipping ledger in the east loading yard: the cargo was people.
 3. Find the transfer tape in the west service alley: Dev authorized the movement.
 4. Optional: find the photograph behind the western courtyard. Promise Meera to protect the names; return with evidence to earn her trust and obtain the gate keycard. Alternatively, pressure her for the card or inspect the service-panel clue to open the gate.
-5. Reach Sethu. The transfer tape permits a peaceful resolution. Fighting is a fallback; incapacitation is nonlethal in this prototype.
+5. Reach Raghav. The transfer tape permits a peaceful resolution. Fighting is a fallback; incapacitation is nonlethal in this prototype.
 6. Inspect the archive terminal. Your evidence and relationships determine which final actions are available. The game explains unmet conditions.
 
 The district is freely explorable before the archive decision. There is no real countdown in this prototype; the threatened wipe provides narrative urgency without punishing curiosity.
@@ -75,7 +77,7 @@ Full-game progression would add investigation tools (directional microphone, evi
 
 Real human proportions and practical clothing. Environmental storytelling through warehouse labels, missing-person traces, vehicles, cables, stacked crates, shutters, and wet surfaces. Blue-green moonlight against amber lamps; evidence markers remain readable without coating every object in outlines.
 
-The prototype uses original procedural geometry, generated surface textures, simple character movement, and procedural ambient sound. It has no licensed film content, external asset dependencies, voice acting, or photorealistic human models. Tamil localization and cultural detail should receive a dedicated review before a public release; current dialogue is English.
+The prototype uses original procedural geometry, generated surface textures, simple character movement, and procedural ambient sound. It has no licensed film content, external asset dependencies, voice acting, or photorealistic human models. Odia localization and Odisha-specific cultural detail should receive a dedicated review before a public release; current dialogue is English.
 
 ## Engine decision
 

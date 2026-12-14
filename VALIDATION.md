@@ -13,6 +13,14 @@ Validated on 14 December 2026 using Unity 6000.4.4f1, Windows x64, and an NVIDIA
 
 The initial license block was resolved by the user's Unity activation. No current build blocker remains.
 
+## Latest change: Odisha setting and chat handoff
+
+- Updated the fictional setting to **Daya Harbour on the Odisha coast** in the design, title/location UI, world signs, journal, dialogue, and ending text. The investigator is **Arjun** and the enforcer is **Raghav**. Dialogue remains English; regional environment art and Odia localization remain future work.
+- Expanded the existing `README.md` with a new-chat entry point, accepted user preferences, code map, build workflow, compatibility constraints, and next-work context. `DESIGN.md` and this file remain the design and verification references. No additional Markdown/agent file was needed.
+- Recompiled all source, reran the 13 standalone story checks and nine in-editor story/save checks, rebuilt the Windows executable, and reran all **51 runtime checks**, with **zero logged runtime errors**.
+- Inspected the updated title and journal screenshots in `Logs/Display`, confirming Odisha location text, Arjun's field notes, and Raghav in evidence text.
+- Kept existing save fields, the legacy `sethu` interaction ID, and the `Karai Studio` publisher/save-directory identifier for save compatibility. These technical names do not describe the current fictional setting.
+
 ## Test method and limits
 
 Runtime checks are activated only by the `--smoke-test <absolute-output-folder>` command-line arguments. They drive the real interaction/dialogue functions, use controlled player positions between checks, test a short physical walk and gate collision, and render the normal game UI. They do not simulate a full uninterrupted keyboard/mouse playthrough. Combat strikes in the logic check are invoked directly; their human timing and feel still need playtesting.

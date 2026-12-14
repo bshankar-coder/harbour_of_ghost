@@ -54,7 +54,7 @@ namespace Harbour {
             Label(new Rect(65,165,610,190),"HARBOUR\nOF GHOSTS",titleStyle);
             Fill(new Rect(70,380,70,3),gold);
             Label(new Rect(70,415,505,100),"Six missing witnesses. One sealed archive.\nSomeone you trust signed the order.",bodyStyle);
-            Eyebrow(70,545,"KARAI, TAMIL COAST  /  02:17 AM");
+            Eyebrow(70,545,"DAYA, ODISHA COAST  /  02:17 AM");
             if(Button(new Rect(70,600,480,58),"Begin investigation")) Begin();
             if(Button(new Rect(70,674,480,58),"Continue saved case",SaveExists)) Load();
             if(Button(new Rect(70,748,230,48),"Quit")) Application.Quit();
@@ -66,7 +66,7 @@ namespace Harbour {
             Eyebrow(48,35,"01  /  THE LAST MANIFEST");
             Label(new Rect(48,61,610,28),Objective,smallStyle,ink);
             Fill(new Rect(1100,25,310,70),new Color(.015f,.035f,.045f,.88f));
-            Label(new Rect(1120,37,275,25),"KARAI  /  "+state.evidence.Count+" OF 4 CLUES",tagStyle,aqua);
+            Label(new Rect(1120,37,275,25),"DAYA  /  "+state.evidence.Count+" OF 4 CLUES",tagStyle,aqua);
             Fill(new Rect(1120,75,250,4),new Color(.22f,.28f,.29f));
             Fill(new Rect(1120,75,250*state.health/100f,4),state.health>35?aqua:new Color(.9f,.35f,.25f));
         }
@@ -83,13 +83,13 @@ namespace Harbour {
             }
             if(!state.guardResolved && state.gateOpen && Vector3.Distance(player.transform.position,enforcer.transform.position)<7) {
                 Fill(new Rect(520,200,400,62),new Color(.03f,.04f,.05f,.94f));
-                Label(new Rect(540,211,360,25),enforcer.winding?"SETHU  /  STRIKE INCOMING — STEP BACK":"SETHU  /  [E] TALK OR [CLICK] STRIKE",tagStyle,enforcer.winding?new Color(1,.4f,.25f):gold);
+                Label(new Rect(540,211,360,25),enforcer.winding?"RAGHAV  /  STRIKE INCOMING — STEP BACK":"RAGHAV  /  [E] TALK OR [CLICK] STRIKE",tagStyle,enforcer.winding?new Color(1,.4f,.25f):gold);
                 Fill(new Rect(540,247,360*state.guardHealth/100f,4),gold);
             }
         }
         void DrawDialogue() {
             Backdrop();
-            Eyebrow(170,150,"KARAI / CONVERSATION & CONSEQUENCE");
+            Eyebrow(170,150,"DAYA / CONVERSATION & CONSEQUENCE");
             Label(new Rect(170,200,1100,80),speaker,headingStyle,gold);
             Label(new Rect(170,280,1100,155),dialogue,bodyStyle);
             float y=460;
@@ -103,7 +103,7 @@ namespace Harbour {
         }
         void DrawJournal() {
             Backdrop();
-            Eyebrow(70,45,"KAVIN / FIELD NOTES");
+            Eyebrow(70,45,"ARJUN / FIELD NOTES");
             Label(new Rect(70,87,800,60),"The last manifest",headingStyle);
             if(Button(new Rect(1150,52,220,48),"Return  [J]")) SetMode(Mode.Play);
             Label(new Rect(70,150,820,70),Objective,bodyStyle,aqua);
@@ -153,7 +153,7 @@ namespace Harbour {
         void DrawDefeat() {
             Backdrop(); Eyebrow(170,230,"INVESTIGATION INTERRUPTED");
             Label(new Rect(170,290,1100,100),"Outmatched.",titleStyle);
-            Label(new Rect(170,425,1050,110),"Sethu's strikes have a visible windup. Step back, then move in to strike. Or find the recording in the west service alley and settle this without violence.",bodyStyle);
+            Label(new Rect(170,425,1050,110),"Raghav's strikes have a visible windup. Step back, then move in to strike. Or find the recording in the west service alley and settle this without violence.",bodyStyle);
             if(Button(new Rect(170,610,500,64),"Retry from warehouse entrance  [R]")) RetryEncounter();
             if(Button(new Rect(700,610,420,64),"Load saved case",SaveExists)) Load();
         }

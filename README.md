@@ -1,8 +1,21 @@
 # Harbour of Ghosts
 
-A third-person investigative RPG prototype for Windows. Explore an original Tamil coastal harbour, collect evidence, build or break trust, and reach one of three endings.
+A third-person investigative RPG prototype for Windows. Explore an original harbour on the Odisha coast, collect evidence, build or break trust, and reach one of three endings.
 
 Read [DESIGN.md](DESIGN.md) for the complete concept, scope, and engine decision.
+
+## Continue in a new chat
+
+Open this same project folder in the new chat and ask the agent to read `README.md`, `DESIGN.md`, and `VALIDATION.md` before making changes. These files are the persistent project context; a separate agent-instructions file is not needed for the current scope.
+
+- **Accepted direction:** single-player Windows PC, third-person camera, realistic visual target. Exploration/secrets first, story and relationship choices second, occasional combat. Three endings. The latest setting decision is **Odisha**, using fictional **Daya Harbour**. Arjun is the investigator, Meera the source, Dev the handler, and Raghav the enforcer. *Vikram* remains a mood reference.
+- **Current implementation:** Unity 6 **6000.4.4f1**, built-in renderer, one playable procedural harbour mission. The source is editable; the art is a blockout. `DESIGN.md` separates implemented features from proposed future scope. See `VALIDATION.md` for the checks actually run and remaining manual checks.
+- **Code map:** `Assets/Scripts/HarbourWorld.cs` creates the environment at runtime; `HarbourGame.cs` owns interactions, dialogue, progression, and saves; `CaseState.cs` owns evidence and ending rules; `HarbourUI.cs` draws the interface; `ThirdPersonAgent.cs` handles player/camera and enforcer movement. `HarbourSmoke.cs` runs opt-in runtime checks. `Assets/Editor/PrototypeBuild.cs` generates the bootstrap scene, runs story/save checks, and builds Windows.
+- **Compatibility:** internal interaction ID `sethu` still identifies Raghav, and publisher/save-directory identifier `Karai Studio` is retained so existing saves continue to load. These are legacy technical identifiers, not the current setting. Do not rename save fields/IDs or relocate the save directory without a migration plan.
+- **Workflow:** make authorized changes, build using the command below, run checks appropriate to the change, and update these existing docs with meaningful decisions and validation results. Do not edit generated `Library`, `Temp`, or build output as source. Unity is installed and activated; if the sandbox blocks its license/cache folders or GUI launch, request the required execution escalation.
+- **Next production work:** manual playtesting and a small realistic art benchmark before expanding the map. Movement feel, clue visibility, combat timing, Odisha art/cultural detail, and Odia localization still need dedicated work. Follow the user's next request; this is context, not authorization to expand scope automatically.
+
+Suggested first message in a new chat: "Continue this project. Read README.md, DESIGN.md, and VALIDATION.md first. My next change is: ..."
 
 ## Play
 

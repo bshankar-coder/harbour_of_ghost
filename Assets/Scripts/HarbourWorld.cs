@@ -9,7 +9,7 @@ namespace Harbour {
         static Font worldFont;
         static Material worldText;
         public static void Build(HarbourGame g) {
-            game=g; root=new GameObject("Karai Harbour / Midnight").transform;
+            game=g; root=new GameObject("Daya Harbour / Midnight").transform;
             Random.InitState(83);
             asphalt=Surface("Wet asphalt",new Color(.095f,.12f,.14f),.45f,true);
             concrete=Surface("Salt-worn concrete",new Color(.28f,.31f,.3f),.15f,true);
@@ -45,7 +45,7 @@ namespace Harbour {
             Lamp(new Vector3(-14,0,8),new Color(1,.65f,.3f));
 
             Building("Customs house",new Vector3(-16,3,-19),new Vector3(9,6,10),concrete);
-            Sign("KARAI  /  CUSTOMS",new Vector3(-15.8f,3.8f,-24.08f),.19f,new Color(.68f,.85f,.86f));
+            Sign("DAYA  /  CUSTOMS",new Vector3(-15.8f,3.8f,-24.08f),.19f,new Color(.68f,.85f,.86f));
             Building("Closed repair shop",new Vector3(-17,2.5f,1),new Vector3(8,5,11),teal);
             for(int i=0;i<13;i++) Box("Shutter",new Vector3(-12.97f,.2f+i*.23f,1),new Vector3(.05f,.12f,4),metal);
             Building("Distant block",new Vector3(-17,5,26),new Vector3(8,10,13),concrete);
@@ -99,9 +99,9 @@ namespace Harbour {
             Box("Courtyard bench",new Vector3(-8,.55f,-8),new Vector3(3,.18f,.75f),timber);
             Box("Bench leg",new Vector3(-9,.25f,-8),new Vector3(.15f,.5f,.65f),metal);
             Box("Bench leg",new Vector3(-7,.25f,-8),new Vector3(.15f,.5f,.65f),metal);
-            Sign("KARAI HARBOUR\nRESTRICTED / NIGHT SHIFT",new Vector3(-3,2,-26.9f),.17f,new Color(.8f,.65f,.35f),Quaternion.Euler(0,180,0));
+            Sign("DAYA HARBOUR\nRESTRICTED / NIGHT SHIFT",new Vector3(-3,2,-26.9f),.17f,new Color(.8f,.65f,.35f),Quaternion.Euler(0,180,0));
 
-            var playerRoot=new GameObject("Kavin / investigator"); playerRoot.layer=2; playerRoot.transform.position=new Vector3(0,.15f,-19);
+            var playerRoot=new GameObject("Arjun / investigator"); playerRoot.layer=2; playerRoot.transform.position=new Vector3(0,.15f,-19);
             var model=Person(playerRoot.transform,new Color(.14f,.17f,.19f));
             foreach(Transform child in playerRoot.GetComponentsInChildren<Transform>()) child.gameObject.layer=2;
             var cameraObject=new GameObject("Main Camera"); cameraObject.tag="MainCamera";
@@ -113,7 +113,7 @@ namespace Harbour {
 
             NPC("meera","Speak with Meera",new Vector3(-8,0,-5),new Color(.25f,.32f,.26f));
             NPC("dev","Speak with Dev",new Vector3(5,0,-14),new Color(.16f,.2f,.25f));
-            var sentry=NPC("sethu","Speak with Sethu",new Vector3(0,0,17),new Color(.34f,.15f,.11f));
+            var sentry=NPC("sethu","Speak with Raghav",new Vector3(0,0,17),new Color(.34f,.15f,.11f));
             game.enforcer=sentry.AddComponent<Enforcer>(); game.enforcer.Setup(game,sentry.transform.GetChild(0));
             game.guardInterest=sentry.GetComponent<Interest>();
 
@@ -167,7 +167,7 @@ namespace Harbour {
                 Box("Container rib",p+new Vector3(-1.53f,1.4f,z),new Vector3(.07f,2.7f,.07f),mat);
                 Box("Container rib",p+new Vector3(1.53f,1.4f,z),new Vector3(.07f,2.7f,.07f),mat);
             }
-            Sign("KARAI FREIGHT",p+new Vector3(-1.25f,2,-length/2-.03f),.13f,new Color(.65f,.68f,.6f));
+            Sign("DAYA FREIGHT",p+new Vector3(-1.25f,2,-length/2-.03f),.13f,new Color(.65f,.68f,.6f));
         }
         static void Crate(Vector3 p) {
             Box("Cargo crate",p,new Vector3(1.3f,1.3f,1.3f),timber);
