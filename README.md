@@ -37,6 +37,8 @@ Double-click **Play Harbour of Ghosts.cmd** in this folder, or run `Builds/Windo
 
 ## First mission
 
+The exploration camera sits about 2.3 metres behind Arjun. Speaking with Meera, Dev or Raghav switches to a close-up with the dialogue panel below their face; leaving the conversation restores your orbit view. The flashlight dims during conversations for clearer faces.
+
 Dev is by his car near the starting checkpoint; Meera is in the west courtyard. Explore the loading yard to the east and service alley to the west. Warehouse 03 is north. Evidence appears as small amber markers on objects. Inspect with E, and use the journal for reminders. The security enforcer can be persuaded if you find the right recording. You can back out of the archive decision to investigate more.
 
 ## Edit / build

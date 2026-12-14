@@ -1,5 +1,10 @@
 # Validation status
 
+## Latest change: closer exploration and conversation cameras
+
+- Reduced the shoulder camera boom from 4.3 to 2.25 metres, retaining collision retraction. NPC dialogue uses a roughly 1.75-metre head-focused camera at 45-degree field of view, with speakers facing Arjun and a lower dialogue panel. Leaving dialogue restores the orbit and 60-degree field of view. Evidence and archive panels retain their existing layout. The flashlight dims during NPC dialogue to prevent washed-out faces.
+- Source compilation and 13 standalone story checks passed. The Windows build passed nine editor story/save checks. The camera runtime suite passed 81 checks with zero logged errors, including close-ups for all three NPCs, face placement above the dialogue panel, restoration on exit, evidence-panel isolation and existing mission/collision checks. Evidence: `Logs/camera-build.log`, `Logs/CameraFinal/result.txt`, `Logs/camera-final-player.log`. Rendered captures are in `Logs/CameraFinal`. Camera feel during a complete manual playthrough remains unverified.
+
 Validated on 14 December 2026 using Unity 6000.4.4f1, Windows x64, and an NVIDIA GeForce RTX 4070 Ti SUPER with Direct3D 11.
 
 ## Passed

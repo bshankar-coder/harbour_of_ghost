@@ -87,6 +87,9 @@ namespace Harbour {
             SmokeCheck(player.view.GetComponent<HarbourLens>() && Shader.Find("Harbour/Lens").isSupported,"Camera grading and bloom shader available");
             yield return Shot("01-title");
             Begin();
+            yield return null; yield return null;
+            SmokeCheck(Vector3.Distance(player.view.transform.position,player.transform.position+Vector3.up*1.55f)<2.5f,
+                "Exploration camera stays close over the shoulder");
             var actor=player.visual.GetComponent<HarbourActor>();
             var motion=actor.animator;
             Transform foot=motion.GetBoneTransform(HumanBodyBones.LeftFoot);
@@ -134,10 +137,24 @@ namespace Harbour {
             SmokeCheck(Vector3.Distance(player.view.transform.position,player.transform.position+Vector3.up*1.55f)<3,"Camera retracts before intersecting a building");
             player.yaw=0;
 
+            foreach(string npcId in new[]{"meera","dev","sethu"}) {
+                var npc=interests.Find(item=>item.id==npcId);
+                SmokeApproach(npcId,npc.transform.position+Vector3.back*2);
+                yield return null; yield return null;
+                var head=npc.GetComponentInChildren<Animator>().GetBoneTransform(HumanBodyBones.Head);
+                Vector3 face=player.view.WorldToViewportPoint(head.position);
+                SmokeCheck(conversationTarget==npc.transform && Vector3.Distance(player.view.transform.position,head.position)<2
+                    && player.view.fieldOfView==45 && face.z>0 && face.x>.1f && face.x<.9f && face.y>.55f && face.y<.95f,
+                    "Conversation close-up frames face above dialogue: "+npcId);
+                yield return Shot("14-dialogue-"+npcId);
+                SetMode(Mode.Play); yield return null; yield return null;
+                SmokeCheck(!conversationTarget && player.view.fieldOfView==60,"Closing conversation restores exploration camera: "+npcId);
+            }
             SmokeApproach("meera",new Vector3(-8,0,-6.5f)); SmokeChoose(0);
             SmokeCheck(state.promised && !state.meeraTrust,"Promise is remembered without granting premature trust");
             SetMode(Mode.Play);
             SmokeApproach("photo",new Vector3(-18,0,-9));
+            SmokeCheck(!conversationTarget,"Evidence panel does not keep an NPC close-up");
             SmokeCheck(state.Has("photo"),"Photograph collected"); SetMode(Mode.Play);
             SmokeApproach("ledger",new Vector3(10.8f,0,-3));
             SmokeCheck(state.Has("ledger"),"Ledger collected"); SetMode(Mode.Play);

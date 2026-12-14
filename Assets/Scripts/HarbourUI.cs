@@ -88,11 +88,13 @@ namespace Harbour {
             }
         }
         void DrawDialogue() {
-            Backdrop();
-            Eyebrow(170,150,"DAYA / CONVERSATION & CONSEQUENCE");
-            Label(new Rect(170,200,1100,80),speaker,headingStyle,gold);
-            Label(new Rect(170,280,1100,155),dialogue,bodyStyle);
-            float y=460;
+            bool closeup=conversationTarget;
+            if(closeup) Fill(new Rect(130,405,1180,495),new Color(.005f,.015f,.025f,.94f));
+            else Backdrop();
+            Eyebrow(170,closeup?420:150,"DAYA / CONVERSATION & CONSEQUENCE");
+            Label(new Rect(170,closeup?453:200,1100,closeup?45:80),speaker,headingStyle,gold);
+            Label(new Rect(170,closeup?505:280,1100,closeup?100:155),dialogue,bodyStyle);
+            float y=closeup?615:460;
             for(int i=0;i<choices.Count;i++) {
                 var choice=choices[i];
                 if(Button(new Rect(170,y,1100,59),(i+1)+"   "+choice.label,choice.enabled)) { choice.action(); break; }

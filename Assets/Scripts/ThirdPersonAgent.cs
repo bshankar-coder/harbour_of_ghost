@@ -46,7 +46,22 @@ namespace Harbour {
             if(game.mode==HarbourGame.Mode.Title) return;
             Quaternion rotation=Quaternion.Euler(pitch,yaw,0);
             Vector3 target=transform.position+Vector3.up*1.55f;
-            Vector3 direction=rotation*new Vector3(.5f,.15f,-4.3f);
+            Vector3 direction=rotation*new Vector3(.45f,.1f,-2.25f);
+            bool conversation=game.mode==HarbourGame.Mode.Dialogue && game.conversationTarget;
+            if(conversation) {
+                var npc=game.conversationTarget;
+                var animator=npc.GetComponentInChildren<Animator>();
+                var head=animator && animator.isHuman?animator.GetBoneTransform(HumanBodyBones.Head):null;
+                target=head?head.position:npc.position+Vector3.up*1.6f;
+                Vector3 towardPlayer=Vector3.ProjectOnPlane(transform.position-npc.position,Vector3.up).normalized;
+                if(towardPlayer.sqrMagnitude<.01f) towardPlayer=-npc.forward;
+                Vector3 side=Vector3.Cross(Vector3.up,towardPlayer);
+                direction=towardPlayer*1.65f+side*.55f+Vector3.up*.1f;
+                // Frame the face above the conversation panel.
+                rotation=Quaternion.LookRotation(-direction-Vector3.up*.35f);
+            }
+            view.fieldOfView=conversation?45:60;
+            torch.intensity=conversation?.55f:3.2f;
             float distance=direction.magnitude;
             RaycastHit hit;
             if(Physics.SphereCast(target,.22f,direction.normalized,out hit,distance,~(1<<2),QueryTriggerInteraction.Ignore))

@@ -14,6 +14,7 @@ namespace Harbour {
         public Interest guardInterest;
         public readonly List<Interest> interests = new List<Interest>();
         public Interest nearest;
+        public Transform conversationTarget { get; private set; }
         public string toast="", speaker="", dialogue="", endingTitle="", endingBody="";
         float toastUntil;
         readonly List<Choice> choices=new List<Choice>();
@@ -52,6 +53,7 @@ namespace Harbour {
         }
         public void SetMode(Mode next) {
             mode=next;
+            if(next!=Mode.Dialogue) conversationTarget=null;
             Cursor.lockState=next==Mode.Play?CursorLockMode.Locked:CursorLockMode.None;
             Cursor.visible=next!=Mode.Play;
         }
@@ -78,6 +80,16 @@ namespace Harbour {
         public void Begin() { SetMode(Mode.Play); Notify("Find Meera in the west courtyard, or speak to Dev by his car. [J] opens your case journal.",8); }
         public void Notify(string message,float seconds=4) { toast=message; toastUntil=Time.unscaledTime+seconds; }
         void Talk(string name,string text,params Choice[] options) {
+            conversationTarget=null;
+            string id=name=="MEERA"?"meera":name=="DEV" || name.StartsWith("DEV /")?"dev":name=="RAGHAV" || name.StartsWith("RAGHAV /")?"sethu":null;
+            if(id!=null) foreach(var item in interests) {
+                if(item && item.id==id) { conversationTarget=item.transform; break; }
+            }
+            if(conversationTarget) {
+                var actor=conversationTarget.GetComponentInChildren<HarbourActor>();
+                Vector3 facing=Vector3.ProjectOnPlane(player.transform.position-conversationTarget.position,Vector3.up);
+                if(actor && facing.sqrMagnitude>.01f) actor.transform.rotation=Quaternion.LookRotation(facing);
+            }
             speaker=name; dialogue=text; choices.Clear(); choices.AddRange(options); SetMode(Mode.Dialogue);
         }
         Choice Leave(string label="Leave conversation") { return new Choice(label,()=>SetMode(Mode.Play)); }
