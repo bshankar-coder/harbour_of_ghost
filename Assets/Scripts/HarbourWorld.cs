@@ -34,7 +34,7 @@ namespace Harbour {
             Box("West boundary",new Vector3(-22,2,3),new Vector3(.5f,4,64),concrete);
             Box("South checkpoint",new Vector3(0,1.3f,-28),new Vector3(45,2.6f,.5f),concrete);
             Box("North seawall",new Vector3(0,1.2f,34),new Vector3(45,2.4f,1),concrete);
-            Box("Sea",new Vector3(45,-.65f,4),new Vector3(45,.2f,100),Surface("Sea at night",new Color(.025f,.09f,.115f),.92f));
+            HarbourDetails.Water(root);
             for(int i=-27;i<34;i+=4) {
                 Box("Quayside post",new Vector3(21.5f,.7f,i),new Vector3(.12f,1.4f,.12f),metal);
                 Box("Quayside rail",new Vector3(21.5f,1.15f,i+2),new Vector3(.12f,.09f,4),metal);
@@ -88,8 +88,9 @@ namespace Harbour {
                 for(int i=0;i<5;i++) Box("Drain grille",new Vector3(10,.032f,z-.45f+i*.23f),new Vector3(.85f,.015f,.055f),metal);
             }
             for(int i=0;i<20;i++) {
-                var p=new Vector3(Random.Range(-11f,19f),.008f,Random.Range(-25f,31f));
-                var puddle=Primitive(PrimitiveType.Cylinder,"Rainwater",p,new Vector3(Random.Range(.4f,2.2f),.004f,Random.Range(.5f,2.3f)),glass);
+                var p=new Vector3(Random.Range(-11f,19f),-.012f,Random.Range(-25f,31f));
+                var puddle=Primitive(PrimitiveType.Quad,"Rainwater sheen",p,new Vector3(Random.Range(.8f,4f),Random.Range(1f,4.6f),1),PuddleMaterial());
+                puddle.transform.rotation=Quaternion.Euler(90,0,Random.Range(0f,360f));
                 Object.Destroy(puddle.GetComponent<Collider>());
             }
             for(int i=0;i<5;i++) {
@@ -102,12 +103,13 @@ namespace Harbour {
             Sign("DAYA HARBOUR\nRESTRICTED / NIGHT SHIFT",new Vector3(-3,2,-26.9f),.17f,new Color(.8f,.65f,.35f),Quaternion.Euler(0,180,0));
 
             var playerRoot=new GameObject("Arjun / investigator"); playerRoot.layer=2; playerRoot.transform.position=new Vector3(0,.15f,-19);
-            var model=Person(playerRoot.transform,new Color(.14f,.17f,.19f));
+            var model=Person(playerRoot.transform,"Arjun");
             foreach(Transform child in playerRoot.GetComponentsInChildren<Transform>()) child.gameObject.layer=2;
             var cameraObject=new GameObject("Main Camera"); cameraObject.tag="MainCamera";
             var camera=cameraObject.AddComponent<Camera>(); camera.fieldOfView=62; camera.nearClipPlane=.08f; camera.farClipPlane=180;
             camera.clearFlags=CameraClearFlags.SolidColor; camera.backgroundColor=RenderSettings.fogColor;
             camera.allowHDR=true; cameraObject.AddComponent<AudioListener>();
+            cameraObject.AddComponent<HarbourLens>();
             game.player=playerRoot.AddComponent<ThirdPersonAgent>(); game.player.Configure(game,model,camera);
             camera.transform.position=new Vector3(19,12,-23); camera.transform.LookAt(new Vector3(0,1,8));
 
@@ -130,9 +132,13 @@ namespace Harbour {
             InterestAt("archive","Access witness archive",new Vector3(0,2.1f,28.6f),2.8f);
             Sign("WITNESS ARCHIVE\nENCRYPTED / LOCAL ACCESS",new Vector3(-1.8f,2.4f,32.7f),.13f,new Color(.2f,.7f,.73f));
             HarbourArt.Dress(root,metal,black,amber);
+            HarbourDetails.Dress(root,concrete,metal,black,timber,glass);
+            new GameObject("Local rain weather").AddComponent<HarbourWeather>();
             Ambient();
         }
         static Material paint;
+        static Material puddleMaterial;
+        static Material PuddleMaterial() { if(!puddleMaterial) puddleMaterial=new Material(Shader.Find("Harbour/Puddle")); return puddleMaterial; }
         static Material SurfaceCachedPaint() { if(!paint) paint=Surface("Worn road paint",new Color(.58f,.49f,.27f),.15f); return paint; }
         static Material Surface(string name, Color color, float smooth, bool textured=false, bool glow=false) {
             var m=new Material(Shader.Find("Standard")); m.name=name; m.color=color; m.SetFloat("_Glossiness",smooth);
@@ -180,14 +186,9 @@ namespace Harbour {
             HarbourArt.Prop("Crate",root,p,new Vector3(1.3f,.65f,.9f));
         }
         static void Vehicle(Vector3 p) {
-            Box("Unmarked vehicle",p+Vector3.up*.7f,new Vector3(2,.65f,4.5f),black);
-            Box("Vehicle cabin",p+new Vector3(0,1.3f,-.25f),new Vector3(1.8f,.8f,2.2f),black);
-            Box("Windscreen",p+new Vector3(0,1.35f,.87f),new Vector3(1.6f,.55f,.03f),glass);
-            foreach(float x in new[]{-.95f,.95f}) foreach(float z in new[]{-1.4f,1.4f}) {
-                var wheel=Primitive(PrimitiveType.Cylinder,"Vehicle tyre",p+new Vector3(x,.42f,z),new Vector3(.8f,.16f,.8f),black);
-                wheel.transform.rotation=Quaternion.Euler(0,0,90);
-            }
-            foreach(float x in new[]{-.7f,.7f}) Box("Tail lamp",p+new Vector3(x,.8f,-2.26f),new Vector3(.4f,.13f,.03f),amber);
+            var prefab=Resources.Load<GameObject>("HarbourArt/Sedan");
+            if(!prefab) throw new System.InvalidOperationException("Sedan prefab missing. Rebuild the vehicle art.");
+            var car=Object.Instantiate(prefab,root); car.transform.position=p;
         }
         static void Lamp(Vector3 p,Color color) {
             Box("Lamp post",p+Vector3.up*2.8f,new Vector3(.12f,5.6f,.12f),metal);
@@ -199,31 +200,22 @@ namespace Harbour {
             var o=new GameObject("Practical light"); o.transform.SetParent(root); o.transform.position=p;
             var l=o.AddComponent<Light>(); l.type=LightType.Point; l.color=color; l.intensity=intensity; l.range=range;
         }
-        public static Transform Person(Transform parent,Color coat) {
-            var model=new GameObject("Character model").transform; model.SetParent(parent,false);
-            Material cloth=Surface("Clothing",coat,.15f);
-            Part(model,"Torso",new Vector3(0,1.13f,0),new Vector3(.53f,.34f,.31f),cloth,PrimitiveType.Capsule);
-            Part(model,"Head",new Vector3(0,1.68f,0),new Vector3(.28f,.34f,.29f),skin,PrimitiveType.Sphere);
-            Part(model,"Hair",new Vector3(0,1.82f,-.015f),new Vector3(.29f,.13f,.3f),black,PrimitiveType.Sphere);
-            Part(model,"LeftArm",new Vector3(-.34f,1.05f,0),new Vector3(.16f,.63f,.18f),cloth,PrimitiveType.Cube);
-            Part(model,"RightArm",new Vector3(.34f,1.05f,0),new Vector3(.16f,.63f,.18f),cloth,PrimitiveType.Cube);
-            Part(model,"LeftLeg",new Vector3(-.16f,.39f,0),new Vector3(.2f,.75f,.23f),black,PrimitiveType.Cube);
-            Part(model,"RightLeg",new Vector3(.16f,.39f,0),new Vector3(.2f,.75f,.23f),black,PrimitiveType.Cube);
-            return model;
-        }
-        static void Part(Transform parent,string name,Vector3 p,Vector3 scale,Material mat,PrimitiveType type) {
-            var o=Primitive(type,name,Vector3.zero,scale,mat); o.transform.SetParent(parent,false); o.transform.localPosition=p;
-            Object.Destroy(o.GetComponent<Collider>());
+        public static Transform Person(Transform parent,string name) {
+            var prefab=Resources.Load<GameObject>("HarbourCharacters/"+name);
+            if(!prefab) throw new System.InvalidOperationException("Character prefab missing: "+name);
+            return Object.Instantiate(prefab,parent,false).transform;
         }
         static GameObject NPC(string id,string caption,Vector3 p,Color color) {
             var o=new GameObject(caption); o.transform.SetParent(root); o.transform.position=p;
-            Person(o.transform,color);
+            var person=Person(o.transform,id=="meera"?"Meera":id=="dev"?"Dev":"Raghav");
+            person.GetComponent<HarbourActor>().faceVisitor=id!="sethu";
             var c=o.AddComponent<CapsuleCollider>(); c.center=Vector3.up*.9f; c.height=1.8f; c.radius=.33f;
             var interest=o.AddComponent<Interest>(); interest.id=id; interest.caption=caption; game.interests.Add(interest);
             return o;
         }
         static void Evidence(string id,Vector3 p,string caption) {
             var o=Box(caption,p,new Vector3(.38f,.06f,.27f),id=="photo"?timber:blue);
+            HarbourDetails.Evidence(o.transform,id,SurfaceCachedPaint(),black,metal);
             var interest=o.AddComponent<Interest>(); interest.id=id; interest.caption=caption; interest.radius=2.6f;
             game.interests.Add(interest);
             var marker=Primitive(PrimitiveType.Sphere,"Evidence light",p+Vector3.up*.45f,Vector3.one*.07f,amber);

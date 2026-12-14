@@ -71,8 +71,42 @@ namespace Harbour {
             }
             var reflections=FindAnyObjectByType<ReflectionProbe>();
             SmokeCheck(reflections && reflections.texture,"Local reflection capture is available");
+            foreach(string name in new[]{"Arjun","Meera","Dev","Raghav"}) {
+                var prefab=Resources.Load<GameObject>("HarbourCharacters/"+name);
+                var animator=prefab?prefab.GetComponentInChildren<Animator>():null;
+                var skin=prefab?prefab.GetComponentInChildren<SkinnedMeshRenderer>():null;
+                SmokeCheck(animator && animator.avatar && animator.avatar.isHuman && animator.runtimeAnimatorController && skin && skin.sharedMaterial.mainTexture,
+                    "Textured animated humanoid loaded: "+name);
+            }
+            var sedan=GameObject.Find("Sedan(Clone)");
+            SmokeCheck(sedan && sedan.GetComponent<BoxCollider>() && sedan.GetComponentsInChildren<MeshFilter>().Length>15,
+                "Detailed sedan and collision proxy loaded");
+            var sea=GameObject.Find("Animated coastal water");
+            SmokeCheck(sea && sea.GetComponent<MeshFilter>().sharedMesh.vertexCount>1000 && sea.GetComponent<Renderer>().sharedMaterial.shader.isSupported,
+                "Animated water grid and shader loaded");
+            SmokeCheck(player.view.GetComponent<HarbourLens>() && Shader.Find("Harbour/Lens").isSupported,"Camera grading and bloom shader available");
             yield return Shot("01-title");
             Begin();
+            var actor=player.visual.GetComponent<HarbourActor>();
+            var motion=actor.animator;
+            Transform foot=motion.GetBoneTransform(HumanBodyBones.LeftFoot);
+            Vector3 rootBefore=player.visual.position;
+            motion.SetFloat("Speed",3.4f); motion.Play("Locomotion",0,.1f); motion.Update(.15f);
+            Quaternion footBefore=foot.localRotation; motion.Update(.30f);
+            SmokeCheck(Quaternion.Angle(footBefore,foot.localRotation)>1,"Retargeted walk animates the skeleton");
+            SmokeCheck(Vector3.Distance(rootBefore,player.visual.position)<.01f,"In-place locomotion does not move the gameplay root");
+            motion.SetFloat("Speed",0);
+            Transform shoulder=motion.GetBoneTransform(HumanBodyBones.RightUpperArm);
+            Transform hand=motion.GetBoneTransform(HumanBodyBones.RightHand);
+            float reachBefore=Vector3.Dot(hand.position-shoulder.position,player.visual.forward);
+            actor.Strike(); yield return new WaitForSeconds(.26f);
+            SmokeCheck(Vector3.Dot(hand.position-shoulder.position,player.visual.forward)>reachBefore+.15f,
+                "Strike pose extends the rigged arm forwards");
+            ScreenCapture.CaptureScreenshot(Path.Combine(smokeFolder,"13-strike.png"));
+            yield return new WaitForSeconds(.4f);
+            SetMode(Mode.Pause); yield return null; yield return null;
+            SmokeCheck(motion.speed==0,"Character animation pauses with gameplay");
+            SetMode(Mode.Play);
             float oldZ=player.transform.position.z;
             for(int i=0;i<45;i++) { player.body.Move(Vector3.forward*.06f); yield return null; }
             SmokeCheck(player.transform.position.z>oldZ+2,"CharacterController moves on harbour ground");
@@ -81,6 +115,16 @@ namespace Harbour {
             yield return Shot("07-cargo-art");
             player.Teleport(new Vector3(-10,.1f,12)); player.yaw=0;
             yield return Shot("08-drum-art");
+            player.Teleport(new Vector3(3,.1f,-21)); player.yaw=45; player.pitch=10;
+            yield return Shot("09-sedan");
+            player.Teleport(new Vector3(-6,.1f,-6.8f)); player.yaw=-45; player.pitch=9;
+            yield return new WaitForSeconds(.8f);
+            yield return Shot("10-meera");
+            player.Teleport(new Vector3(19,.1f,-5)); player.yaw=90; player.pitch=17;
+            yield return Shot("11-waterfront");
+            player.Teleport(new Vector3(0,.1f,-16)); player.yaw=180; player.pitch=8;
+            yield return Shot("12-arjun");
+            player.yaw=0; player.pitch=17;
 
             player.Teleport(new Vector3(0,.1f,8));
             for(int i=0;i<45;i++) { player.body.Move(Vector3.forward*.06f); yield return null; }
@@ -111,6 +155,8 @@ namespace Harbour {
             SmokeCheck(state.guardResolved && state.health==100,"Recording resolves enforcer without damage"); SetMode(Mode.Play);
             player.Teleport(new Vector3(0,.1f,23)); player.yaw=0;
             yield return Shot("03-warehouse");
+            var weather=FindAnyObjectByType<HarbourWeather>();
+            SmokeCheck(weather && !weather.GetComponent<MeshRenderer>().enabled,"Rain is hidden beneath the warehouse roof");
             SetMode(Mode.Journal); yield return Shot("04-journal"); SetMode(Mode.Play);
             SmokeApproach("archive",new Vector3(0,0,26.4f));
             SmokeCheck(choices[0].enabled && choices[1].enabled && choices[2].enabled,"All endings available after complete trusted path");

@@ -1,0 +1,184 @@
+[
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/f_idle_breathe_01.max.fbx",
+    "git_blob_sha1": "64d93cc3d5c38dc107d4dad23da70855a64ddb10",
+    "source_bytes": 1379504,
+    "path": "Assets/Art/Characters/Animations/FemaleIdle.fbx",
+    "sha256": "e470ba984484149c8269772b7640b754bd996ba83b23ae75535128412997aa45"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_static/m_idle_neutral_01.max.fbx",
+    "git_blob_sha1": "a2d92c3326a9c503af677c9fa6082387f060d6c4",
+    "source_bytes": 2418544,
+    "path": "Assets/Art/Characters/Animations/Idle.fbx",
+    "sha256": "818cc185af21390575f7fbfdeb3012ba2ce5969fbcb220ea725a2617b339a6e2"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_run_neutral_01.max.fbx",
+    "git_blob_sha1": "409f02a546e6746f385e70a353b30c639fa3a99b",
+    "source_bytes": 868752,
+    "path": "Assets/Art/Characters/Animations/Run.fbx",
+    "sha256": "5a22052ea750805ea7e097310f36cd448c838e7c88bc842a78632d9606869fa8"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Animations/all_animations_max_motextr_xy/m_walk_neutral_01.max.fbx",
+    "git_blob_sha1": "33955a38a7db608935477e7a0fd605dee5230c0c",
+    "source_bytes": 994336,
+    "path": "Assets/Art/Characters/Animations/Walk.fbx",
+    "sha256": "e6805ae6b6b49fe10f06c1b17b14ddde90d09b9fea689ac34793df252f44dcd0"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_07/Export/Female_Adult_07.fbx",
+    "git_blob_sha1": "0b8373661b0ba139a9e5bb0058c701b8760a4388",
+    "source_bytes": 591744,
+    "path": "Assets/Art/Characters/Female_Adult_07/Female_Adult_07.fbx",
+    "sha256": "faaa677ad270784b87538d16839c179b0930a121fa0bb3fed8f3ed189b33a98a"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_07/Textures/f007_body_color.tga",
+    "git_blob_sha1": "680a60b978fc8cdb769c1b934df002849c9a117f",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Female_Adult_07/Textures/f007_body_color.png",
+    "sha256": "1e903678967f3641eab25366124bcaad4ef5836a5867affeb801385f1f2603f2"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_07/Textures/f007_body_normal.tga",
+    "git_blob_sha1": "7cd6fb54b9e395667bc8887eb1c2b7b9c089bb9f",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Female_Adult_07/Textures/f007_body_normal.png",
+    "sha256": "95d5a2aa6a7450ab95b574ca4ee6744b97fa82f42e0cc185c6fd3ddc40bcf7b3"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_07/Textures/f007_head_color.tga",
+    "git_blob_sha1": "002178145d7acf33268183ceb639c72e60ebb81a",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Female_Adult_07/Textures/f007_head_color.png",
+    "sha256": "9b007053561bcd32fc8e11b65b6e9dc5eb0dda70ca44b2427077f93cfaae0ade"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_07/Textures/f007_head_normal.tga",
+    "git_blob_sha1": "6dcc7b40e0efc268990ec384a81ee02289381886",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Female_Adult_07/Textures/f007_head_normal.png",
+    "sha256": "9ad7c31282b67fba86edf3789cd8185fb5228a1f914c7eb927da39fdb751218f"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Female_Adult_07/Textures/f007_opacity_color.tga",
+    "git_blob_sha1": "cb855dcfacb50fe670642822d9323513720d70eb",
+    "source_bytes": 16777260,
+    "path": "Assets/Art/Characters/Female_Adult_07/Textures/f007_opacity_color.png",
+    "sha256": "9033cad919c8e28edee33adbc8571f865d7d4301179150f3bb6739c6765c5051"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_11/Export/Male_Adult_11.fbx",
+    "git_blob_sha1": "31d4e255d6fb1660ba35bae4cf6412f1c0a54770",
+    "source_bytes": 487744,
+    "path": "Assets/Art/Characters/Male_Adult_11/Male_Adult_11.fbx",
+    "sha256": "e31f5cf98667a93861ac69da3f12aabe36b896c802a550b2799ecc18c8af0eb8"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_11/Textures/m001_body_color.tga",
+    "git_blob_sha1": "43197cfee141efc8ea36052559274b8506242a8c",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Male_Adult_11/Textures/m001_body_color.png",
+    "sha256": "c4f9124d9e14b66bd81202cb49201a57da621fd579cbae246ed7878ac06ef0c1"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_11/Textures/m001_body_normal.tga",
+    "git_blob_sha1": "b68ec56efc18dfd25067945f41a9d340f9477bb9",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Male_Adult_11/Textures/m001_body_normal.png",
+    "sha256": "8a44f94e1434464e482eb4103acf1d9c211af63efbd477d41ea799560d458b0b"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_11/Textures/m001_head_color.tga",
+    "git_blob_sha1": "c5925e8401109056cd5a5f7cdabef8edf85532e7",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Male_Adult_11/Textures/m001_head_color.png",
+    "sha256": "6fbce44549a071c629ea294941f99d9d2c9589b6845d922dce04322906acbf98"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_11/Textures/m001_head_normal.tga",
+    "git_blob_sha1": "0a01adc06c7f5d6ccd1c9da116f2f5cf76cfe2f4",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Male_Adult_11/Textures/m001_head_normal.png",
+    "sha256": "b355f1104b023a67fd157f1bd0d441c65993650dd857c61bc70c0f945292eb2b"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_17/Export/Male_Adult_17.fbx",
+    "git_blob_sha1": "4f48dac347ff0456eb5bc182ff621f3e3b6cc1c0",
+    "source_bytes": 495328,
+    "path": "Assets/Art/Characters/Male_Adult_17/Male_Adult_17.fbx",
+    "sha256": "c1f5f218684baae3fb505f9b100af97953ac868f03e6a9b6b2c7365c353c05bb"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_17/Textures/m022_body_color.tga",
+    "git_blob_sha1": "b3ddf7e662510eff72bc06603b53bef6f67c01e2",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Male_Adult_17/Textures/m022_body_color.png",
+    "sha256": "5b839311f3176e4bc23d75bf0469700e885725d63e3ef028452d0a431c854fde"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_17/Textures/m022_body_normal.tga",
+    "git_blob_sha1": "d80124dd5b4c6d78adae7f1b13e7e3a7235269fd",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Male_Adult_17/Textures/m022_body_normal.png",
+    "sha256": "a0a9d09cb06e0f0eb0450189b4f04064014cb9351bdf5e0b0d7f345350fe28a9"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_17/Textures/m022_head_color.tga",
+    "git_blob_sha1": "625d89815c5f74ea80a7718849393f7182906e71",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Male_Adult_17/Textures/m022_head_color.png",
+    "sha256": "8dadd170815a9220aec4f02df360931ff3030e3db9b1ef940b8e676015431730"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Adults/Male_Adult_17/Textures/m022_head_normal.tga",
+    "git_blob_sha1": "aff7efc9d167a78dba3c66c67ae2aa095b7f49bd",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Male_Adult_17/Textures/m022_head_normal.png",
+    "sha256": "5c89236ea2e6736e9854260a622b6ef69c2bf17527a2ca7208a196c071292d37"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_06/Export/Business_Male_06.fbx",
+    "git_blob_sha1": "206130a1b01ae0320773fff4088a4a14e12d1f83",
+    "source_bytes": 507712,
+    "path": "Assets/Art/Characters/Business_Male_06/Business_Male_06.fbx",
+    "sha256": "f0892405f3193c09c85a8391efd5219d8a6bc45ff293e6356175efd457e67b0b"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_06/Textures/m025_body_color.tga",
+    "git_blob_sha1": "cec2659255236a8fc25232ba19073e313921a4c2",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Business_Male_06/Textures/m025_body_color.png",
+    "sha256": "de0cc6fb97bca2d85abf740a2ec50b9ab8d6c96a8638fd24a6b8a8a5ee3ba5d1"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_06/Textures/m025_body_normal.tga",
+    "git_blob_sha1": "8530628f74914ad941b2e696ff5815ecc6605fbb",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Business_Male_06/Textures/m025_body_normal.png",
+    "sha256": "e2397d60a76041ef86f59d86d80c6c384596ea961f401071a379ed13489def02"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_06/Textures/m025_head_color.tga",
+    "git_blob_sha1": "90de47970d57dcb4ff2e8657656b52fb8cbd8217",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Business_Male_06/Textures/m025_head_color.png",
+    "sha256": "eddf58578b846b4c467cf960fc97020cc5f593fbdf9f312b14a68ce64fd8802e"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/Assets/Avatars/Professions/Business_Male_06/Textures/m025_head_normal.tga",
+    "git_blob_sha1": "c88353acc675b9a5955157133bc16d2b4896c028",
+    "source_bytes": 12582956,
+    "path": "Assets/Art/Characters/Business_Male_06/Textures/m025_head_normal.png",
+    "sha256": "4ff40018e76a10411a8dee8a321252e04934989d2e24057142a7b0ff545357ef"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/microsoft/Microsoft-Rocketbox/master/LICENSE.md",
+    "git_blob_sha1": "9bcfb3ece5301a55d3a41bbd00a029ab27d61d13",
+    "source_bytes": 1066,
+    "path": "Assets/Art/Characters/LICENSE.md",
+    "sha256": "17474e386e0b9e1a700cc3d06b2b0882a2c376d9c6b49c7f8274409b8f8d2352"
+  }
+]

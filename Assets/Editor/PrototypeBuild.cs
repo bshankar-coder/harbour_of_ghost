@@ -10,6 +10,8 @@ public static class PrototypeBuild {
     [MenuItem("Harbour/Build Windows prototype")]
     public static void Build() {
         HarbourArtBuild.Build();
+        HarbourCharacterBuild.Build();
+        HarbourVehicleBuild.Build();
         ValidateStory();
         Directory.CreateDirectory("Assets/Scenes");
         var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,NewSceneMode.Single);
@@ -28,7 +30,7 @@ public static class PrototypeBuild {
         // Runtime-created materials need Standard retained in the Windows player.
         var graphics=new SerializedObject(AssetDatabase.LoadAllAssetsAtPath("ProjectSettings/GraphicsSettings.asset")[0]);
         var shaders=graphics.FindProperty("m_AlwaysIncludedShaders");
-        foreach(string shaderName in new[]{"Standard","Harbour/WorldText","Harbour/WorldSurface","Skybox/Procedural"}) {
+        foreach(string shaderName in new[]{"Standard","Harbour/WorldText","Harbour/WorldSurface","Harbour/Water","Harbour/Puddle","Harbour/Rain","Harbour/Lens","Skybox/Procedural"}) {
             var shader=Shader.Find(shaderName); bool found=false;
             if(!shader) throw new Exception("Required shader not found: "+shaderName);
             for(int i=0;i<shaders.arraySize;i++) if(shaders.GetArrayElementAtIndex(i).objectReferenceValue==shader) found=true;
@@ -42,6 +44,11 @@ public static class PrototypeBuild {
             target=BuildTarget.StandaloneWindows64,options=BuildOptions.Development
         });
         if(report.summary.result!=BuildResult.Succeeded) throw new Exception("Windows build failed: "+report.summary.result);
+        File.WriteAllText("Builds/Windows/ThirdPartyNotices.txt",
+            "Harbour of Ghosts - third-party art notices\n\nMicrosoft Rocketbox Avatar Library\nhttps://github.com/microsoft/Microsoft-Rocketbox\n\n"+
+            File.ReadAllText("Assets/Art/Characters/LICENSE.md")+
+            "\n\nEnvironment assets: Poly Haven, CC0 1.0. Powered by Poly Haven.\nhttps://polyhaven.com/license\n"+
+            "Asset names: Barrel_01, wooden_crate_02, concrete_road_barrier, asphalt_02, concrete_wall_004, rusty_corrugated_iron.\n");
         Debug.Log("HARBOUR_BUILD_OK bytes="+report.summary.totalSize);
     }
     public static void ValidateStory() {

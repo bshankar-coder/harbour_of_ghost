@@ -4,7 +4,7 @@
 
 Explore a rain-soaked harbour district on the Odisha coast, reconstruct a covert operation, and decide who deserves the truth. Every useful discovery can change a conversation, open a route, or alter someone's fate.
 
-A single-player, third-person investigative action RPG for Windows PC. The visual target is grounded realism: believable proportions, worn concrete, sodium streetlights, humid sea air, and restrained violence. The prototype now has a first environment art benchmark; character art and much of the architecture remain blockouts.
+A single-player, third-person investigative action RPG for Windows PC. The visual target is grounded realism: believable proportions, worn concrete, sodium streetlights, humid sea air, and restrained violence. The prototype now has a graphics benchmark with rigged human models, a detailed sedan, PBR environment art, weather and water. Bespoke character design, final architecture and polished performance animation remain production work.
 
 The mood takes inspiration from the concealed identities, criminal networks, and mounting tension of *Vikram* (the 2022 Tamil film). The setting, characters, plot, dialogue, and music are original.
 
@@ -79,7 +79,13 @@ Real human proportions and practical clothing. Environmental storytelling throug
 
 The environment-first art pass uses locally included CC0 Poly Haven models for stacked cargo chests, steel drums and concrete barriers, with 1K albedo/normal/roughness/occlusion textures. Asphalt, concrete and corrugated steel use world-space PBR mapping and varied wetness. A single 128-pixel local reflection capture, soft directional shadows, warehouse structure/doors and distant crane silhouettes establish an initial night-harbour benchmark. Models retain simple collision proxies to protect navigation and clue access. Imported source files, generated Unity prefabs/materials and source credits are included in the project.
 
-Characters, the unmarked car and much of the building geometry remain blockouts. Original procedural ambient sound and basic character motion remain. There is no licensed film content, voice acting, or photorealistic human model. Odia localization and Odisha-specific cultural detail should receive a dedicated review before a public release; current dialogue is English. This first pass establishes an asset pipeline and does not claim to reach the final realistic art target.
+The second graphics pass replaces primitive people with four textured Microsoft Rocketbox humanoids under MIT. Arjun, Meera, Dev and Raghav have distinct stock models at human scale. Unity retargets idle/walk/run clips through their humanoid avatars; a blend tree follows actual movement speed, NPCs face nearby visitors, animation pauses with gameplay, and a rig-aware procedural arm pose supports the existing strike. Root motion is disabled so animation cannot change navigation, combat reach or saved positions. These are stock casting models; they do not establish final regional character likenesses or clothing.
+
+The unmarked car is now an original multipart sedan mesh with sloping body/cabin surfaces, glazing, wheels, mirrors, lights, grille, handles and wipers. Buildings have additional reveals/sills/mullions, downpipes, parapets, rooftop tanks and a repair-shop AC/awning. The archive has a legged desk, keyboard, monitor support and computer tower; clues have book/paper/recorder detail. Original collision proxies and interaction IDs remain. Decorative details do not add collision snags.
+
+Animated coastal water uses a subdivided wave grid, night-sky Fresnel colour, directional highlights and a restrained shore foam band. Rain is a small local streak mesh and hides indoors; puddles use soft transparent edges rather than solid teal disks. A quarter-resolution bloom pass and gentle grading add restrained highlight rolloff and desaturation. These are lightweight benchmark effects, not physical ocean/rain simulation or final weather art.
+
+Original procedural ambient sound remains. There is no licensed film content, voice acting or facial performance. Odia localization and Odisha-specific cultural detail should receive a dedicated review before a public release; current dialogue is English. This pass establishes a working character/art pipeline and does not claim to reach the final realistic art target.
 
 ## Engine decision
 
@@ -99,7 +105,7 @@ Unreal is a strong alternative for a photorealistic production, but introducing 
 
 ## Next production decisions
 
-After playing: judge movement/camera comfort, clue visibility, dialogue length, and whether the peaceful route feels earned. Then choose target GPU/CPU, visual asset budget, and final render pipeline. Build a small realistic art benchmark before expanding districts. Add an animated human character, authored cinematics, localization, richer NPC behavior, and polished combat only after the investigation loop is working.
+After playing: judge movement/camera comfort, clue visibility, dialogue length, and whether the peaceful route feels earned. Profile the graphics benchmark on the target PC before expanding districts or selecting a final render pipeline. Remaining visual production work includes bespoke regional characters/clothing, facial/dialogue performance, authored combat/foot placement, richer architecture and signage, cinematics, reviewed localization, accessibility and scalable quality settings.
 
 ## Reference links
 
